@@ -1,30 +1,790 @@
-Podstawa programowa • Klasa 8 (Egzamin Ósmoklasisty) Baza: 105 czasowników
-🎡 Koło Fortuny: Wszystkie czasowniki nieregularne E8
-Zakręć kołem, podaj 3 formy oraz polskie tłumaczenie i opanuj całą podstawę programową!
-Punkty 0
-Na kole 0 / 12
-Cała baza E8 0 / 105
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koło Fortuny – Czasowniki nieregularne (Klasa 8 / E8)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #090d16 0%, #172033 50%, #0b1120 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .wheel-container {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .wheel-container {
+        width: 365px;
+        height: 365px;
+      }
+    }
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.35), inset 0 0 16px rgba(0, 0, 0, 0.55);
+      transition: transform 4s cubic-bezier(0.15, 0.68, 0.12, 0.99);
+    }
+    .pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 28px solid #facc15;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
+      z-index: 10;
+    }
+    .center-cap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      background: #090d16;
+      border: 4px solid #facc15;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.1;
+      color: #facc15;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+      z-index: 5;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between p-3 sm:p-6">
 
-KLASA 8
-3 FORMY
-🎲 ZAKRĘĆ KOŁEM
-🔄 Wylosuj inne 12 z niezaliczonych 📋 Pełna lista (105)
-Kliknij „Zakręć kołem”, aby wylosować czasownik!
-Zestaw #1 • 12 czasowników z podstawy E8 Wyzeruj cały postęp ↺
-Wylosowany czasownik (Infinitive):
-? ? ?
-Zakręć kołem, aby wylosować czasownik z podstawy programowej!
-Wpisz wszystkie 3 formy czasownika oraz jego polskie tłumaczenie.
-1. Forma podstawowa (Infinitive)
-2. Past Simple (II forma)
-3. Past Participle (III forma)
-4. Polskie znaczenie
-✓ Sprawdź wszystkie 4 pola 💡 Podpowiedź (-50 pkt)
-Nie pamiętam – pokaż poprawne formy i przejdź dalej
-Zaliczone na obecnym kole:
-Jeszcze brak – zakręć kołem!
-Egzamin Ósmoklasisty (MEN / CKE) • Automatyczny zapis postępu w przeglądarce • +300 pkt za bezbłędny komplet
-📋 Czasowniki nieregularne – Klasa 8 (105)
-Zielonym znaczkiem oznaczono czasowniki, które już poprawnie zaliczyłeś.
-×
+  <!-- Header -->
+  <header class="w-full max-w-5xl flex flex-col lg:flex-row items-center justify-between gap-4 bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 shadow-xl">
+    <div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          Podstawa programowa • Klasa 8 (Egzamin Ósmoklasisty)
+        </span>
+        <span id="totalPoolBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+          Baza: 105 czasowników
+        </span>
+      </div>
+      <h1 class="text-lg sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-sky-300 to-emerald-400 mt-1">
+        🎡 Koło Fortuny: Wszystkie czasowniki nieregularne E8
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-400">
+        Zakręć kołem, podaj <strong class="text-slate-200">3 formy</strong> oraz <strong class="text-slate-200">polskie tłumaczenie</strong> i opanuj całą podstawę programową!
+      </p>
+    </div>
 
+    <div class="flex items-center gap-2.5 self-end lg:self-center flex-wrap justify-end">
+      <div class="bg-slate-950/90 px-3 py-1.5 rounded-xl border border-slate-800 text-center">
+        <span class="block text-[10px] uppercase tracking-wider text-slate-400">Punkty</span>
+        <span id="scoreDisplay" class="text-lg font-bold text-amber-400">0</span>
+      </div>
+      <div class="bg-slate-950/90 px-3 py-1.5 rounded-xl border border-slate-800 text-center">
+        <span class="block text-[10px] uppercase tracking-wider text-slate-400">Na kole</span>
+        <span id="wheelSolvedDisplay" class="text-lg font-bold text-sky-400">0 / 12</span>
+      </div>
+      <div class="bg-slate-950/90 px-3 py-1.5 rounded-xl border border-slate-800 text-center">
+        <span class="block text-[10px] uppercase tracking-wider text-slate-400">Cała baza E8</span>
+        <span id="globalMasteredDisplay" class="text-lg font-bold text-emerald-400">0 / 105</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full max-w-5xl my-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    
+    <!-- Wheel Section -->
+    <div class="lg:col-span-5 flex flex-col items-center">
+      <div class="wheel-container">
+        <div class="pointer"></div>
+        <canvas id="wheelCanvas" width="420" height="420"></canvas>
+        <div class="center-cap">KLASA 8<br>3 FORMY</div>
+      </div>
+
+      <button id="spinBtn" class="mt-5 w-full max-w-[280px] py-3.5 px-6 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 active:scale-95 transition shadow-lg shadow-amber-500/20 disabled:opacity-50 disabled:cursor-not-allowed">
+        🎲 ZAKRĘĆ KOŁEM
+      </button>
+
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+        <button id="newSetBtn" class="text-xs bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 px-3 py-1.5 rounded-lg transition">
+          🔄 Wylosuj inne 12 z niezaliczonych
+        </button>
+        <button id="browseAllBtn" class="text-xs bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-lg transition">
+          📋 Pełna lista (105)
+        </button>
+      </div>
+
+      <p id="wheelStatus" class="mt-2 text-xs sm:text-sm font-semibold text-sky-300 min-h-[24px] text-center">
+        Kliknij „Zakręć kołem”, aby wylosować czasownik!
+      </p>
+    </div>
+
+    <!-- Answer Card Section -->
+    <div class="lg:col-span-7 bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col justify-between">
+      
+      <div>
+        <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
+          <span id="setBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+            Zestaw #1 • 12 czasowników z podstawy E8
+          </span>
+          <button id="resetProgressBtn" class="text-xs text-slate-400 hover:text-rose-300 underline transition">
+            Wyzeruj cały postęp ↺
+          </button>
+        </div>
+
+        <!-- Drawn Verb Box -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 mb-4 text-center">
+          <p class="text-[11px] text-slate-400 uppercase tracking-wider">Wylosowany czasownik (Infinitive):</p>
+          <p id="drawnVerbDisplay" class="text-2xl sm:text-3xl font-extrabold tracking-wide text-amber-300 my-1">
+            ? ? ?
+          </p>
+          <p id="verbHintSubtitle" class="text-xs text-slate-400">
+            Zakręć kołem, aby wylosować czasownik z podstawy programowej!
+          </p>
+        </div>
+
+        <!-- Feedback Box -->
+        <div id="feedbackBox" class="min-h-[44px] flex items-center justify-center text-center text-xs sm:text-sm font-medium rounded-xl px-3 py-2 mb-4 bg-slate-950/60 text-slate-300 border border-slate-800">
+          Wpisz wszystkie 3 formy czasownika oraz jego polskie tłumaczenie.
+        </div>
+
+        <!-- 4 Inputs Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <div>
+            <label for="form1Input" class="block text-xs font-semibold text-slate-300 mb-1">
+              1. Forma podstawowa (Infinitive)
+            </label>
+            <input
+              type="text"
+              id="form1Input"
+              placeholder="np. go"
+              disabled
+              autocomplete="off"
+              autocapitalize="none"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-sky-400 disabled:opacity-40"
+            />
+          </div>
+
+          <div>
+            <label for="form2Input" class="block text-xs font-semibold text-slate-300 mb-1">
+              2. Past Simple (II forma)
+            </label>
+            <input
+              type="text"
+              id="form2Input"
+              placeholder="np. went"
+              disabled
+              autocomplete="off"
+              autocapitalize="none"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-sky-400 disabled:opacity-40"
+            />
+          </div>
+
+          <div>
+            <label for="form3Input" class="block text-xs font-semibold text-slate-300 mb-1">
+              3. Past Participle (III forma)
+            </label>
+            <input
+              type="text"
+              id="form3Input"
+              placeholder="np. gone"
+              disabled
+              autocomplete="off"
+              autocapitalize="none"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-sky-400 disabled:opacity-40"
+            />
+          </div>
+
+          <div>
+            <label for="plInput" class="block text-xs font-semibold text-amber-300 mb-1">
+              4. Polskie znaczenie
+            </label>
+            <input
+              type="text"
+              id="plInput"
+              placeholder="np. iść, jechać"
+              disabled
+              autocomplete="off"
+              autocapitalize="none"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-amber-400 disabled:opacity-40"
+            />
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button
+            id="checkBtn"
+            disabled
+            class="sm:w-3/5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl px-4 py-3 text-sm transition disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            ✓ Sprawdź wszystkie 4 pola
+          </button>
+          <button
+            id="hintBtn"
+            disabled
+            class="sm:w-2/5 bg-slate-800 hover:bg-slate-700 text-sky-300 font-semibold rounded-xl px-3 py-3 text-xs sm:text-sm border border-slate-700 transition disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            💡 Podpowiedź (-50 pkt)
+          </button>
+        </div>
+
+        <button
+          id="revealBtn"
+          disabled
+          class="w-full mt-2 text-xs text-slate-400 hover:text-rose-300 py-1.5 transition disabled:opacity-30 disabled:cursor-not-allowed"
+        >
+          Nie pamiętam – pokaż poprawne formy i przejdź dalej
+        </button>
+      </div>
+
+      <!-- Solved List -->
+      <div class="mt-4 pt-3 border-t border-slate-800">
+        <span class="text-xs text-slate-400 block mb-1.5">Zaliczone na obecnym kole:</span>
+        <div id="solvedListContainer" class="flex flex-wrap gap-1.5 min-h-[26px]">
+          <span class="text-xs text-slate-500 italic">Jeszcze brak – zakręć kołem!</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 pb-2">
+    Egzamin Ósmoklasisty (MEN / CKE) • Automatyczny zapis postępu w przeglądarce • +300 pkt za bezbłędny komplet
+  </footer>
+
+  <!-- MODAL: Pełna lista 105 czasowników E8 -->
+  <div id="listModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">📋 Czasowniki nieregularne – Klasa 8 (105)</h2>
+          <p class="text-xs text-slate-400">Zielonym znaczkiem oznaczono czasowniki, które już poprawnie zaliczyłeś.</p>
+        </div>
+        <button id="closeListModalBtn" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+      <div id="fullVerbsTable" class="overflow-y-auto space-y-1.5 pr-1 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    // Kompletna lista czasowników nieregularnych do egzaminu ósmoklasisty (podstawa programowa SP kl. 4-8)
+    const ALL_VERBS_E8 = [
+      { v1: "be", v2: ["was/were", "was", "were"], v3: ["been"], plDisplay: "być", plAccepted: ["byc", "być"] },
+      { v1: "beat", v2: ["beat"], v3: ["beaten"], plDisplay: "bić, pokonać", plAccepted: ["bic", "bić", "pokonac", "pokonać", "pobic", "pobić"] },
+      { v1: "become", v2: ["became"], v3: ["become"], plDisplay: "zostać, stać się", plAccepted: ["zostac", "zostać", "stac sie", "stać się"] },
+      { v1: "begin", v2: ["began"], v3: ["begun"], plDisplay: "zaczynać (się)", plAccepted: ["zaczynac", "zaczynać", "zaczac", "zacząć", "zaczynac sie", "zaczynać się"] },
+      { v1: "bite", v2: ["bit"], v3: ["bitten"], plDisplay: "gryźć, ugryźć", plAccepted: ["gryzc", "gryźć", "ugryzc", "ugryźć"] },
+      { v1: "blow", v2: ["blew"], v3: ["blown"], plDisplay: "wiać, dmuchać", plAccepted: ["wiac", "wiać", "dmuchac", "dmuchać", "zdmuchnac", "zdmuchnąć"] },
+      { v1: "break", v2: ["broke"], v3: ["broken"], plDisplay: "łamać, zepsuć", plAccepted: ["lamac", "łamać", "zlamac", "złamać", "zepsuc", "zepsuć", "psuc", "psuć"] },
+      { v1: "bring", v2: ["brought"], v3: ["brought"], plDisplay: "przynosić", plAccepted: ["przynosic", "przynosić", "przyniesc", "przynieść"] },
+      { v1: "build", v2: ["built"], v3: ["built"], plDisplay: "budować", plAccepted: ["budowac", "budować", "zbudowac", "zbudować"] },
+      { v1: "burn", v2: ["burnt", "burned", "burnt/burned"], v3: ["burnt", "burned", "burnt/burned"], plDisplay: "palić (się), parzyć", plAccepted: ["palic", "palić", "palic sie", "palić się", "spalic", "spalić", "parzyc", "parzyć", "oparzyc", "oparzyć"] },
+      { v1: "buy", v2: ["bought"], v3: ["bought"], plDisplay: "kupować", plAccepted: ["kupowac", "kupować", "kupic", "kupić"] },
+      { v1: "catch", v2: ["caught"], v3: ["caught"], plDisplay: "łapać, złapać", plAccepted: ["lapac", "łapać", "zlapac", "złapać"] },
+      { v1: "choose", v2: ["chose"], v3: ["chosen"], plDisplay: "wybierać", plAccepted: ["wybierac", "wybierać", "wybrac", "wybrać"] },
+      { v1: "come", v2: ["came"], v3: ["come"], plDisplay: "przychodzić, przyjechać", plAccepted: ["przychodzic", "przychodzić", "przyjsc", "przyjść", "przyjechac", "przyjechać"] },
+      { v1: "cost", v2: ["cost"], v3: ["cost"], plDisplay: "kosztować", plAccepted: ["kosztowac", "kosztować"] },
+      { v1: "cut", v2: ["cut"], v3: ["cut"], plDisplay: "ciąć, kroić", plAccepted: ["ciac", "ciąć", "kroic", "kroić", "skaleczyc", "skaleczyć"] },
+      { v1: "deal", v2: ["dealt"], v3: ["dealt"], plDisplay: "radzić sobie, zajmować się", plAccepted: ["radzic sobie", "radzić sobie", "zajmowac sie", "zajmować się"] },
+      { v1: "dig", v2: ["dug"], v3: ["dug"], plDisplay: "kopać", plAccepted: ["kopac", "kopać", "wykopac", "wykopać"] },
+      { v1: "do", v2: ["did"], v3: ["done"], plDisplay: "robić", plAccepted: ["robic", "robić", "zrobic", "zrobić"] },
+      { v1: "draw", v2: ["drew"], v3: ["drawn"], plDisplay: "rysować", plAccepted: ["rysowac", "rysować", "narysowac", "narysować"] },
+      { v1: "dream", v2: ["dreamt", "dreamed", "dreamt/dreamed"], v3: ["dreamt", "dreamed", "dreamt/dreamed"], plDisplay: "śnić, marzyć", plAccepted: ["snic", "śnić", "marzyc", "marzyć"] },
+      { v1: "drink", v2: ["drank"], v3: ["drunk"], plDisplay: "pić", plAccepted: ["pic", "pić", "wypic", "wypić"] },
+      { v1: "drive", v2: ["drove"], v3: ["driven"], plDisplay: "prowadzić (auto), jechać", plAccepted: ["prowadzic", "prowadzić", "prowadzic samochod", "prowadzić samochód", "jechac", "jechać"] },
+      { v1: "eat", v2: ["ate"], v3: ["eaten"], plDisplay: "jeść", plAccepted: ["jesc", "jeść", "zjesc", "zjeść"] },
+      { v1: "fall", v2: ["fell"], v3: ["fallen"], plDisplay: "upaść, spadać", plAccepted: ["upasc", "upaść", "spadac", "spadać", "spasc", "spaść"] },
+      { v1: "feed", v2: ["fed"], v3: ["fed"], plDisplay: "karmić", plAccepted: ["karmic", "karmić", "nakarmic", "nakarmić"] },
+      { v1: "feel", v2: ["felt"], v3: ["felt"], plDisplay: "czuć (się)", plAccepted: ["czuc", "czuć", "czuc sie", "czuć się"] },
+      { v1: "fight", v2: ["fought"], v3: ["fought"], plDisplay: "walczyć, bić się", plAccepted: ["walczyc", "walczyć", "bic sie", "bić się"] },
+      { v1: "find", v2: ["found"], v3: ["found"], plDisplay: "znaleźć, znajdować", plAccepted: ["znalezc", "znaleźć", "znajdowac", "znajdować"] },
+      { v1: "fly", v2: ["flew"], v3: ["flown"], plDisplay: "latać, lecieć", plAccepted: ["latac", "latać", "leciec", "lecieć"] },
+      { v1: "forbid", v2: ["forbade"], v3: ["forbidden"], plDisplay: "zabraniać, zakazywać", plAccepted: ["zabraniac", "zabraniać", "zabronic", "zabronić", "zakazywac", "zakazywać"] },
+      { v1: "forget", v2: ["forgot"], v3: ["forgotten"], plDisplay: "zapominać", plAccepted: ["zapominac", "zapominać", "zapomniec", "zapomnieć"] },
+      { v1: "forgive", v2: ["forgave"], v3: ["forgiven"], plDisplay: "wybaczać", plAccepted: ["wybaczac", "wybaczać", "wybaczyc", "wybaczyć"] },
+      { v1: "freeze", v2: ["froze"], v3: ["frozen"], plDisplay: "zamarzać, zamrażać", plAccepted: ["zamarzac", "zamarzać", "zamarznac", "zamarznąć", "zamrazac", "zamrażać"] },
+      { v1: "get", v2: ["got"], v3: ["got"], plDisplay: "dostać, otrzymywać", plAccepted: ["dostac", "dostać", "dostawac", "dostawać", "otrzymac", "otrzymać", "otrzymywac", "otrzymywać"] },
+      { v1: "give", v2: ["gave"], v3: ["given"], plDisplay: "dawać, dać", plAccepted: ["dawac", "dawać", "dac", "dać"] },
+      { v1: "go", v2: ["went"], v3: ["gone"], plDisplay: "iść, jechać", plAccepted: ["isc", "iść", "jechac", "jechać", "pojsc", "pójść"] },
+      { v1: "grow", v2: ["grew"], v3: ["grown"], plDisplay: "rosnąć, uprawiać", plAccepted: ["rosnac", "rosnąć", "uprawiac", "uprawiać", "dorastac", "dorastać"] },
+      { v1: "hang", v2: ["hung"], v3: ["hung"], plDisplay: "wisieć, wieszać", plAccepted: ["wisiec", "wisieć", "wieszac", "wieszać", "powiesic", "powiesić"] },
+      { v1: "have", v2: ["had"], v3: ["had"], plDisplay: "mieć", plAccepted: ["miec", "mieć"] },
+      { v1: "hear", v2: ["heard"], v3: ["heard"], plDisplay: "słyszeć", plAccepted: ["slyszec", "słyszeć", "uslyszec", "usłyszeć"] },
+      { v1: "hide", v2: ["hid"], v3: ["hidden"], plDisplay: "chować (się), ukrywać", plAccepted: ["chowac", "chować", "chowac sie", "chować się", "ukrywac", "ukrywać", "ukryc", "ukryć"] },
+      { v1: "hit", v2: ["hit"], v3: ["hit"], plDisplay: "uderzać", plAccepted: ["uderzac", "uderzać", "uderzyc", "uderzyć"] },
+      { v1: "hold", v2: ["held"], v3: ["held"], plDisplay: "trzymać", plAccepted: ["trzymac", "trzymać"] },
+      { v1: "hurt", v2: ["hurt"], v3: ["hurt"], plDisplay: "ranić, boleć", plAccepted: ["ranic", "ranić", "bolec", "boleć", "zranic", "zranić"] },
+      { v1: "keep", v2: ["kept"], v3: ["kept"], plDisplay: "trzymać, zatrzymać", plAccepted: ["trzymac", "trzymać", "zatrzymac", "zatrzymać"] },
+      { v1: "know", v2: ["knew"], v3: ["known"], plDisplay: "wiedzieć, znać", plAccepted: ["wiedziec", "wiedzieć", "znac", "znać"] },
+      { v1: "lay", v2: ["laid"], v3: ["laid"], plDisplay: "kłaść, położyć (np. stół)", plAccepted: ["klasc", "kłaść", "polozyc", "położyć", "nakrywac", "nakrywać"] },
+      { v1: "lead", v2: ["led"], v3: ["led"], plDisplay: "prowadzić (kogoś/grupę)", plAccepted: ["prowadzic", "prowadzić"] },
+      { v1: "learn", v2: ["learnt", "learned", "learnt/learned"], v3: ["learnt", "learned", "learnt/learned"], plDisplay: "uczyć się", plAccepted: ["uczyc sie", "uczyć się", "nauczyc sie", "nauczyć się"] },
+      { v1: "leave", v2: ["left"], v3: ["left"], plDisplay: "opuszczać, wyjeżdżać, zostawiać", plAccepted: ["opuszczac", "opuszczać", "opuscic", "opuścić", "wyjezdzac", "wyjeżdżać", "zostawiac", "zostawiać", "zostawic", "zostawić"] },
+      { v1: "lend", v2: ["lent"], v3: ["lent"], plDisplay: "pożyczać (komuś)", plAccepted: ["pozyczac", "pożyczać", "pozyczyc", "pożyczyć"] },
+      { v1: "let", v2: ["let"], v3: ["let"], plDisplay: "pozwalać", plAccepted: ["pozwalac", "pozwalać", "pozwolic", "pozwolić"] },
+      { v1: "lie", v2: ["lay"], v3: ["lain"], plDisplay: "leżeć", plAccepted: ["lezec", "leżeć"] },
+      { v1: "light", v2: ["lit", "lighted", "lit/lighted"], v3: ["lit", "lighted", "lit/lighted"], plDisplay: "zapalać, oświetlać", plAccepted: ["zapalac", "zapalać", "zapalic", "zapalić", "oswietlac", "oświetlać"] },
+      { v1: "lose", v2: ["lost"], v3: ["lost"], plDisplay: "gubić, przegrywać", plAccepted: ["gubic", "gubić", "zgubic", "zgubić", "przegrywac", "przegrywać", "przegrac", "przegrać"] },
+      { v1: "make", v2: ["made"], v3: ["made"], plDisplay: "robić, tworzyć", plAccepted: ["robic", "robić", "zrobic", "zrobić", "tworzyc", "tworzyć"] },
+      { v1: "mean", v2: ["meant"], v3: ["meant"], plDisplay: "znaczyć, mieć na myśli", plAccepted: ["znaczyc", "znaczyć", "miec na mysli", "mieć na myśli"] },
+      { v1: "meet", v2: ["met"], v3: ["met"], plDisplay: "spotykać (się), poznać", plAccepted: ["spotykac", "spotykać", "spotykac sie", "spotykać się", "spotkac", "spotkać", "poznac", "poznać"] },
+      { v1: "pay", v2: ["paid"], v3: ["paid"], plDisplay: "płacić", plAccepted: ["placic", "płacić", "zaplacic", "zapłacić"] },
+      { v1: "put", v2: ["put"], v3: ["put"], plDisplay: "kłaść, położyć", plAccepted: ["klasc", "kłaść", "polozyc", "położyć", "stawiac", "stawiać"] },
+      { v1: "read", v2: ["read"], v3: ["read"], plDisplay: "czytać", plAccepted: ["czytac", "czytać", "przeczytac", "przeczytać"] },
+      { v1: "ride", v2: ["rode"], v3: ["ridden"], plDisplay: "jeździć (rowerem/konno)", plAccepted: ["jezdzic", "jeździć", "jechac", "jechać"] },
+      { v1: "ring", v2: ["rang"], v3: ["rung"], plDisplay: "dzwonić", plAccepted: ["dzwonic", "dzwonić", "zadzwonic", "zadzwonić"] },
+      { v1: "rise", v2: ["rose"], v3: ["risen"], plDisplay: "wschodzić (słońce), rosnąć", plAccepted: ["wschodzic", "wschodzić", "rosnac", "rosnąć", "podnosic sie", "podnosić się"] },
+      { v1: "run", v2: ["ran"], v3: ["run"], plDisplay: "biegać, biec", plAccepted: ["biegac", "biegać", "biec", "pobiec"] },
+      { v1: "say", v2: ["said"], v3: ["said"], plDisplay: "powiedzieć, mówić", plAccepted: ["powiedziec", "powiedzieć", "mowic", "mówić"] },
+      { v1: "see", v2: ["saw"], v3: ["seen"], plDisplay: "widzieć, zobaczyć", plAccepted: ["widziec", "widzieć", "zobaczyc", "zobaczyć"] },
+      { v1: "sell", v2: ["sold"], v3: ["sold"], plDisplay: "sprzedawać", plAccepted: ["sprzedawac", "sprzedawać", "sprzedac", "sprzedać"] },
+      { v1: "send", v2: ["sent"], v3: ["sent"], plDisplay: "wysyłać", plAccepted: ["wysylac", "wysyłać", "wyslac", "wysłać"] },
+      { v1: "set", v2: ["set"], v3: ["set"], plDisplay: "ustawiać, zachodzić (słońce)", plAccepted: ["ustawiac", "ustawiać", "ustawic", "ustawić", "zachodzic", "zachodzić"] },
+      { v1: "shake", v2: ["shook"], v3: ["shaken"], plDisplay: "trząść, potrząsać", plAccepted: ["trzasc", "trząść", "potrzasac", "potrząsać", "potrzasnac", "potrząsnąć"] },
+      { v1: "shine", v2: ["shone"], v3: ["shone"], plDisplay: "świecić, błyszczeć", plAccepted: ["swiecic", "świecić", "blyszczec", "błyszczeć"] },
+      { v1: "shoot", v2: ["shot"], v3: ["shot"], plDisplay: "strzelać", plAccepted: ["strzelac", "strzelać", "strzelic", "strzelić"] },
+      { v1: "show", v2: ["showed"], v3: ["shown"], plDisplay: "pokazywać", plAccepted: ["pokazywac", "pokazywać", "pokazac", "pokazać"] },
+      { v1: "shut", v2: ["shut"], v3: ["shut"], plDisplay: "zamykać", plAccepted: ["zamykac", "zamykać", "zamknac", "zamknąć"] },
+      { v1: "sing", v2: ["sang"], v3: ["sung"], plDisplay: "śpiewać", plAccepted: ["spiewac", "śpiewać", "zaspiewac", "zaśpiewać"] },
+      { v1: "sink", v2: ["sank"], v3: ["sunk"], plDisplay: "tonąć, zatonąć", plAccepted: ["tonac", "tonąć", "zatonac", "zatonąć"] },
+      { v1: "sit", v2: ["sat"], v3: ["sat"], plDisplay: "siedzieć, usiąść", plAccepted: ["siedziec", "siedzieć", "usiasc", "usiąść"] },
+      { v1: "sleep", v2: ["slept"], v3: ["slept"], plDisplay: "spać", plAccepted: ["spac", "spać"] },
+      { v1: "smell", v2: ["smelt", "smelled", "smelt/smelled"], v3: ["smelt", "smelled", "smelt/smelled"], plDisplay: "pachnieć, wąchać", plAccepted: ["pachniec", "pachnieć", "wachac", "wąchać", "czuc", "czuć"] },
+      { v1: "speak", v2: ["spoke"], v3: ["spoken"], plDisplay: "mówić, rozmawiać", plAccepted: ["mowic", "mówić", "rozmawiac", "rozmawiać"] },
+      { v1: "spell", v2: ["spelt", "spelled", "spelt/spelled"], v3: ["spelt", "spelled", "spelt/spelled"], plDisplay: "literować", plAccepted: ["literowac", "literować", "przeliterowac", "przeliterować"] },
+      { v1: "spend", v2: ["spent"], v3: ["spent"], plDisplay: "spędzać, wydawać", plAccepted: ["spedzac", "spędzać", "spedzic", "spędzić", "wydawac", "wydawać", "wydac", "wydać"] },
+      { v1: "spill", v2: ["spilt", "spilled", "spilt/spilled"], v3: ["spilt", "spilled", "spilt/spilled"], plDisplay: "rozlewać, rozsypać", plAccepted: ["rozlewac", "rozlewać", "rozlac", "rozlać", "rozsypac", "rozsypać"] },
+      { v1: "stand", v2: ["stood"], v3: ["stood"], plDisplay: "stać", plAccepted: ["stac", "stać"] },
+      { v1: "steal", v2: ["stole"], v3: ["stolen"], plDisplay: "kraść", plAccepted: ["krasc", "kraść", "ukrasc", "ukraść"] },
+      { v1: "stick", v2: ["stuck"], v3: ["stuck"], plDisplay: "przyklejać (się), utknąć", plAccepted: ["przyklejac", "przyklejać", "przykleic", "przykleić", "utknac", "utknąć"] },
+      { v1: "swim", v2: ["swam"], v3: ["swum"], plDisplay: "pływać", plAccepted: ["plywac", "pływać", "poplynac", "popłynąć"] },
+      { v1: "take", v2: ["took"], v3: ["taken"], plDisplay: "brać, wziąć", plAccepted: ["brac", "brać", "wziac", "wziąć"] },
+      { v1: "teach", v2: ["taught"], v3: ["taught"], plDisplay: "uczyć (kogoś)", plAccepted: ["uczyc", "uczyć", "nauczac", "nauczać"] },
+      { v1: "tear", v2: ["tore"], v3: ["torn"], plDisplay: "drzeć, podrzeć", plAccepted: ["drzec", "drzeć", "podrzec", "podrzeć", "rozerwac", "rozerwać"] },
+      { v1: "tell", v2: ["told"], v3: ["told"], plDisplay: "powiedzieć, opowiadać", plAccepted: ["powiedziec", "powiedzieć", "opowiadac", "opowiadać", "mowic", "mówić"] },
+      { v1: "think", v2: ["thought"], v3: ["thought"], plDisplay: "myśleć, sądzić", plAccepted: ["myslec", "myśleć", "pomyslec", "pomyśleć", "sadzic", "sądzić"] },
+      { v1: "throw", v2: ["threw"], v3: ["thrown"], plDisplay: "rzucać", plAccepted: ["rzucac", "rzucać", "rzucic", "rzucić"] },
+      { v1: "understand", v2: ["understood"], v3: ["understood"], plDisplay: "rozumieć", plAccepted: ["rozumiec", "rozumieć", "zrozumiec", "zrozumieć"] },
+      { v1: "wake", v2: ["woke"], v3: ["woken"], plDisplay: "budzić (się)", plAccepted: ["budzic", "budzić", "budzic sie", "budzić się", "obudzic", "obudzić", "obudzic sie", "obudzić się"] },
+      { v1: "wear", v2: ["wore"], v3: ["worn"], plDisplay: "nosić (ubranie)", plAccepted: ["nosic", "nosić", "miec na sobie", "mieć na sobie"] },
+      { v1: "win", v2: ["won"], v3: ["won"], plDisplay: "wygrywać", plAccepted: ["wygrywac", "wygrywać", "wygrac", "wygrać"] },
+      { v1: "write", v2: ["wrote"], v3: ["written"], plDisplay: "pisać", plAccepted: ["pisac", "pisać", "napisac", "napisać"] },
+      { v1: "cost", v2: ["cost"], v3: ["cost"], plDisplay: "kosztować", plAccepted: ["kosztowac", "kosztować"] },
+      { v1: "lend", v2: ["lent"], v3: ["lent"], plDisplay: "pożyczać (komuś)", plAccepted: ["pozyczac", "pożyczać", "pozyczyc", "pożyczyć"] },
+      { v1: "spill", v2: ["spilt", "spilled"], v3: ["spilt", "spilled"], plDisplay: "rozlewać", plAccepted: ["rozlewac", "rozlewać", "rozlac", "rozlać"] },
+      { v1: "sweep", v2: ["swept"], v3: ["swept"], plDisplay: "zamiatać", plAccepted: ["zamiatac", "zamiatać", "zamiesc", "zamieść"] },
+      { v1: "swing", v2: ["swung"], v3: ["swung"], plDisplay: "huśtać (się)", plAccepted: ["hustac", "huśtać", "hustac sie", "huśtać się"] }
+    ];
+
+    // Usunięcie ewentualnych duplikatów po v1, aby baza była idealnie unikalna
+    const UNIQUE_VERBS_E8 = Array.from(new Map(ALL_VERBS_E8.map(v => [v.v1, v])).values());
+
+    const WHEEL_COLORS = [
+      "#0284c7", "#059669", "#7c3aed", "#d97706",
+      "#db2777", "#0d9488", "#e11d48", "#4f46e5",
+      "#ca8a04", "#2563eb", "#16a34a", "#9333ea"
+    ];
+
+    const STORAGE_KEY = "kolo_fortuny_e8_mastered_v1";
+
+    let wheelVerbs = [];
+    let score = 0;
+    let currentRotation = 0;
+    let isSpinning = false;
+    let activeVerb = null;
+    let wheelSolved = [];
+    let globalMastered = [];
+    let hintUsed = false;
+    let setCounter = 1;
+
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    const spinBtn = document.getElementById("spinBtn");
+    const newSetBtn = document.getElementById("newSetBtn");
+    const browseAllBtn = document.getElementById("browseAllBtn");
+    const resetProgressBtn = document.getElementById("resetProgressBtn");
+    const wheelStatus = document.getElementById("wheelStatus");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const wheelSolvedDisplay = document.getElementById("wheelSolvedDisplay");
+    const globalMasteredDisplay = document.getElementById("globalMasteredDisplay");
+    const totalPoolBadge = document.getElementById("totalPoolBadge");
+    const setBadge = document.getElementById("setBadge");
+    const drawnVerbDisplay = document.getElementById("drawnVerbDisplay");
+    const verbHintSubtitle = document.getElementById("verbHintSubtitle");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const form1Input = document.getElementById("form1Input");
+    const form2Input = document.getElementById("form2Input");
+    const form3Input = document.getElementById("form3Input");
+    const plInput = document.getElementById("plInput");
+    const checkBtn = document.getElementById("checkBtn");
+    const hintBtn = document.getElementById("hintBtn");
+    const revealBtn = document.getElementById("revealBtn");
+    const solvedListContainer = document.getElementById("solvedListContainer");
+
+    // Modal elements
+    const listModal = document.getElementById("listModal");
+    const closeListModalBtn = document.getElementById("closeListModalBtn");
+    const fullVerbsTable = document.getElementById("fullVerbsTable");
+
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(saved)) globalMastered = saved;
+      } catch (e) {
+        globalMastered = [];
+      }
+      totalPoolBadge.textContent = `Baza: ${UNIQUE_VERBS_E8.length} czasowników`;
+      updateGlobalStats();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(globalMastered));
+      } catch (e) {}
+      updateGlobalStats();
+    }
+
+    function updateGlobalStats() {
+      globalMasteredDisplay.textContent = `${globalMastered.length} / ${UNIQUE_VERBS_E8.length}`;
+    }
+
+    function pickWheelVerbs() {
+      const unmastered = UNIQUE_VERBS_E8.filter(v => !globalMastered.includes(v.v1));
+      let pool = unmastered.length >= 12 ? unmastered : [...UNIQUE_VERBS_E8];
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+
+      wheelVerbs = shuffled.slice(0, 12).map((item, idx) => ({
+        ...item,
+        color: WHEEL_COLORS[idx % WHEEL_COLORS.length]
+      }));
+
+      wheelSolved = [];
+      activeVerb = null;
+      hintUsed = false;
+      clearInputs();
+      setInputsEnabled(false);
+      spinBtn.disabled = false;
+      drawnVerbDisplay.textContent = "? ? ?";
+      verbHintSubtitle.textContent = "Zakręć kołem, aby wylosować czasownik z podstawy programowej!";
+      wheelStatus.textContent = "Kliknij „Zakręć kołem”, aby wylosować czasownik!";
+      setBadge.textContent = `Zestaw #${setCounter} • 12 czasowników (Klasa 8)`;
+      setFeedback("Wpisz wszystkie 3 formy czasownika oraz jego polskie tłumaczenie.", "neutral");
+      renderSolvedList();
+      drawWheel();
+    }
+
+    function drawWheel() {
+      const numSegments = wheelVerbs.length;
+      const arcSize = (2 * Math.PI) / numSegments;
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const radius = canvas.width / 2 - 8;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < numSegments; i++) {
+        const angle = i * arcSize - Math.PI / 2;
+        const isSolved = wheelSolved.includes(wheelVerbs[i].v1);
+
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, angle, angle + arcSize);
+        ctx.closePath();
+        ctx.fillStyle = isSolved ? "#334155" : wheelVerbs[i].color;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#090d16";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(angle + arcSize / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = isSolved ? "#94a3b8" : "#ffffff";
+        ctx.font = "bold 14px Poppins, sans-serif";
+        ctx.fillText(wheelVerbs[i].v1.toUpperCase(), radius - 18, 5);
+        ctx.restore();
+      }
+    }
+
+    function normalize(str) {
+      return str
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?()]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function setFeedback(msg, type) {
+      feedbackBox.textContent = msg;
+      feedbackBox.className =
+        "min-h-[44px] flex items-center justify-center text-center text-xs sm:text-sm font-medium rounded-xl px-3 py-2 mb-4 transition border ";
+      if (type === "success") {
+        feedbackBox.className += "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+      } else if (type === "error") {
+        feedbackBox.className += "bg-rose-500/20 text-rose-300 border-rose-500/40";
+      } else if (type === "warn") {
+        feedbackBox.className += "bg-amber-500/20 text-amber-300 border-amber-500/40";
+      } else {
+        feedbackBox.className += "bg-slate-950/60 text-slate-300 border-slate-800";
+      }
+    }
+
+    function updateScore(delta) {
+      score = Math.max(0, score + delta);
+      scoreDisplay.textContent = score;
+    }
+
+    function clearInputs() {
+      [form1Input, form2Input, form3Input, plInput].forEach(inp => {
+        inp.value = "";
+        inp.classList.remove("border-emerald-500", "border-rose-500");
+        inp.classList.add("border-slate-700");
+      });
+    }
+
+    function setInputsEnabled(enabled) {
+      form1Input.disabled = !enabled;
+      form2Input.disabled = !enabled;
+      form3Input.disabled = !enabled;
+      plInput.disabled = !enabled;
+      checkBtn.disabled = !enabled;
+      hintBtn.disabled = !enabled;
+      revealBtn.disabled = !enabled;
+    }
+
+    function renderSolvedList() {
+      wheelSolvedDisplay.textContent = `${wheelSolved.length} / ${wheelVerbs.length}`;
+      solvedListContainer.innerHTML = "";
+      if (wheelSolved.length === 0) {
+        solvedListContainer.innerHTML = '<span class="text-xs text-slate-500 italic">Jeszcze brak – zakręć kołem!</span>';
+        return;
+      }
+      wheelSolved.forEach(v1 => {
+        const item = wheelVerbs.find(v => v.v1 === v1);
+        const badge = document.createElement("span");
+        badge.className = "px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+        badge.textContent = `${item.v1} – ${item.v2[0]} – ${item.v3[0]} (${item.plDisplay})`;
+        solvedListContainer.appendChild(badge);
+      });
+    }
+
+    spinBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      if (wheelSolved.length === wheelVerbs.length) {
+        setFeedback("Wszystkie 12 czasowników z tego koła zaliczone! Kliknij „Wylosuj inne 12 z niezaliczonych”.", "success");
+        return;
+      }
+
+      isSpinning = true;
+      spinBtn.disabled = true;
+      setInputsEnabled(false);
+      clearInputs();
+      hintUsed = false;
+
+      wheelStatus.textContent = "Losowanie czasownika...";
+      drawnVerbDisplay.textContent = "...";
+      verbHintSubtitle.textContent = "Koło w ruchu...";
+
+      const availableIndices = wheelVerbs
+        .map((v, idx) => (!wheelSolved.includes(v.v1) ? idx : -1))
+        .filter(idx => idx !== -1);
+      const targetIndex = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+
+      const segmentAngle = 360 / wheelVerbs.length;
+      const targetCenterDeg = targetIndex * segmentAngle + segmentAngle / 2;
+      const desiredMod = (360 - targetCenterDeg) % 360;
+      const currentMod = currentRotation % 360;
+      let deltaDeg = (desiredMod - currentMod + 360) % 360;
+      if (deltaDeg < 30) deltaDeg += 360;
+
+      const extraSpins = 5 + Math.floor(Math.random() * 3);
+      currentRotation += extraSpins * 360 + deltaDeg;
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        isSpinning = false;
+        activeVerb = wheelVerbs[targetIndex];
+
+        drawnVerbDisplay.textContent = activeVerb.v1.toUpperCase();
+        verbHintSubtitle.textContent = `Podaj 3 formy oraz znaczenie po polsku dla czasownika „${activeVerb.v1}”`;
+        wheelStatus.textContent = `Wylosowano: ${activeVerb.v1}! Wpisz odpowiedzi po prawej.`;
+        setFeedback(`Wpisz I, II i III formę oraz polskie znaczenie dla „${activeVerb.v1}”.`, "neutral");
+
+        setInputsEnabled(true);
+        form1Input.focus();
+      }, 4050);
+    });
+
+    function markInput(inputEl, isOk) {
+      inputEl.classList.remove("border-slate-700", "border-emerald-500", "border-rose-500");
+      inputEl.classList.add(isOk ? "border-emerald-500" : "border-rose-500");
+    }
+
+    function checkAllFields() {
+      if (!activeVerb) return;
+
+      const u1 = normalize(form1Input.value);
+      const u2 = normalize(form2Input.value);
+      const u3 = normalize(form3Input.value);
+      const uPl = normalize(plInput.value);
+
+      if (!u1 || !u2 || !u3 || !uPl) {
+        setFeedback("Wypełnij wszystkie 4 pola (3 formy + tłumaczenie polskie)!", "warn");
+        return;
+      }
+
+      const ok1 = u1 === activeVerb.v1;
+      const ok2 = activeVerb.v2.some(ans => normalize(ans) === u2);
+      const ok3 = activeVerb.v3.some(ans => normalize(ans) === u3);
+      const okPl = activeVerb.plAccepted.some(ans => normalize(ans) === uPl);
+
+      markInput(form1Input, ok1);
+      markInput(form2Input, ok2);
+      markInput(form3Input, ok3);
+      markInput(plInput, okPl);
+
+      if (ok1 && ok2 && ok3 && okPl) {
+        const gained = hintUsed ? 200 : 300;
+        updateScore(gained);
+        wheelSolved.push(activeVerb.v1);
+        if (!globalMastered.includes(activeVerb.v1)) {
+          globalMastered.push(activeVerb.v1);
+          saveProgress();
+        }
+        renderSolvedList();
+        drawWheel();
+
+        setFeedback(
+          `🎉 Świetnie! ${activeVerb.v1} – ${activeVerb.v2[0]} – ${activeVerb.v3[0]} (${activeVerb.plDisplay}) [+${gained} pkt]`,
+          "success"
+        );
+        wheelStatus.textContent =
+          wheelSolved.length === wheelVerbs.length
+            ? "🏆 Brawo! Całe koło zaliczone! Wylosuj kolejny zestaw 12 czasowników."
+            : "Doskonale! Zakręć kołem ponownie.";
+
+        activeVerb = null;
+        setInputsEnabled(false);
+        spinBtn.disabled = wheelSolved.length === wheelVerbs.length;
+      } else {
+        const errors = [];
+        if (!ok1) errors.push("I forma");
+        if (!ok2) errors.push("II forma");
+        if (!ok3) errors.push("III forma");
+        if (!okPl) errors.push("znaczenie PL");
+        setFeedback(`Popraw zaznaczone na czerwono pola: ${errors.join(", ")}.`, "error");
+      }
+    }
+
+    hintBtn.addEventListener("click", () => {
+      if (!activeVerb || hintUsed) return;
+      hintUsed = true;
+      updateScore(-50);
+      hintBtn.disabled = true;
+
+      const h2 = activeVerb.v2[0];
+      const h3 = activeVerb.v3[0];
+      setFeedback(
+        `💡 Podpowiedź (-50 pkt): II forma zaczyna się na „${h2[0]}...” (${h2.length} lit.), III forma na „${h3[0]}...” (${h3.length} lit.).`,
+        "warn"
+      );
+    });
+
+    revealBtn.addEventListener("click", () => {
+      if (!activeVerb) return;
+      const v = activeVerb;
+      form1Input.value = v.v1;
+      form2Input.value = v.v2[0];
+      form3Input.value = v.v3[0];
+      plInput.value = v.plDisplay;
+
+      setFeedback(
+        `Poprawny zestaw: ${v.v1} – ${v.v2[0]} – ${v.v3[0]} = ${v.plDisplay}. Zakręć kołem, aby wylosować kolejny!`,
+        "warn"
+      );
+      wheelStatus.textContent = "Zakręć kołem, aby wylosować kolejny czasownik.";
+      activeVerb = null;
+      setInputsEnabled(false);
+      spinBtn.disabled = false;
+    });
+
+    checkBtn.addEventListener("click", checkAllFields);
+    [form1Input, form2Input, form3Input, plInput].forEach(inp => {
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") checkAllFields();
+      });
+    });
+
+    newSetBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      setCounter += 1;
+      pickWheelVerbs();
+    });
+
+    resetProgressBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      score = 0;
+      scoreDisplay.textContent = "0";
+      globalMastered = [];
+      saveProgress();
+      setCounter = 1;
+      pickWheelVerbs();
+      setFeedback("Cały postęp oraz punkty zostały wyzerowane.", "neutral");
+    });
+
+    // --- PODGLĄD PEŁNEJ LISTY 105 CZASOWNIKÓW ---
+    browseAllBtn.addEventListener("click", () => {
+      fullVerbsTable.innerHTML = "";
+      UNIQUE_VERBS_E8.forEach((v, index) => {
+        const isDone = globalMastered.includes(v.v1);
+        const row = document.createElement("div");
+        row.className = `flex items-center justify-between px-3 py-2 rounded-lg border ${
+          isDone
+            ? "bg-emerald-950/40 border-emerald-500/30 text-emerald-200"
+            : "bg-slate-950/70 border-slate-800 text-slate-300"
+        }`;
+        row.innerHTML = `
+          <div>
+            <span class="text-slate-500 mr-1.5">${index + 1}.</span>
+            <strong class="text-amber-300">${v.v1}</strong> – <span>${v.v2[0]}</span> – <span>${v.v3[0]}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400">${v.plDisplay}</span>
+            <span>${isDone ? "✅" : "⬜"}</span>
+          </div>
+        `;
+        fullVerbsTable.appendChild(row);
+      });
+      listModal.classList.remove("hidden");
+      listModal.classList.add("flex");
+    });
+
+    closeListModalBtn.addEventListener("click", () => {
+      listModal.classList.add("hidden");
+      listModal.classList.remove("flex");
+    });
+
+    // Inicjalizacja aplikacji
+    loadProgress();
+    pickWheelVerbs();
+  </script>
+</body>
+</html>
